@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<base href="./">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#208de8"><title>碰个对儿 · 照片连连看</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="碰个对儿">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" href="./icon.png">
+<link rel="manifest" href="./manifest.webmanifest?v=pair31">
+<link rel="stylesheet" href="./styles.css?v=pair31"><style id="photoStyle"></style>
+<script src="./engine.js?v=pair31" defer></script><script src="./app.js?v=pair31" defer></script></head>
+<body>
+<noscript><div style="padding:24px;background:#fff6d9;color:#813500;line-height:1.6">请使用支持 JavaScript 的浏览器打开游戏。</div><style>main{display:none}</style></noscript><dialog id="immersive" aria-label="碰个对儿"></dialog><section id="stage" aria-label="碰个对儿"><main><div id="dust" aria-hidden="true"></div><div id="game">
+<header><button id="sound" class="round" aria-label="关闭音效"></button><h1 aria-label="碰个对儿"><button id="logo" aria-label="碰个对儿"></button><div id="beat" hidden><i id="beatPic"></i><div id="beatText"><span><b id="beatCount"></b><b id="beatPoints"></b><b id="beatClock"></b></span><small id="beatLabel"></small><i id="beatTrack"><i id="beatFill"></i></i></div></div></h1><button id="pause" class="round" aria-label="暂停游戏"></button></header>
+<div id="hud">
+<div class="line"><div id="level"></div><div aria-label="得分"><svg viewBox="0 0 32 32"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff96d"/><stop offset="1" stop-color="#ff9d00"/></linearGradient></defs><path fill="url(#gold)" stroke="#ae4300" stroke-linejoin="round" stroke-width="1.7" d="M14 3Q16 0 18 3L22 10 30 12Q32 13 30 16L24 21 25 28Q25 31 22 30L16 27 9 30Q6 31 6 28L7 21 2 16Q0 13 3 12L10 10Z"/></svg><span id="score">0</span></div>
+<div><svg viewBox="0 0 32 32" stroke="#b5370a" stroke-width="2"><path fill="#ff8c38" d="M3 12Q-1 3 9 2L12 5ZM29 12Q33 3 23 2L20 5Z"/><path d="M9 26L6 30M23 26L26 30" stroke-width="3"/><circle cx="16" cy="17" r="12" fill="#ff6927"/><circle cx="16" cy="17" r="9" stroke="none" fill="#fff8d9"/><path d="M16 10V17L21 20" stroke-linecap="round" fill="none"/></svg><span id="time">03:00</span></div></div>
+<div class="track"><div id="fill"></div></div></div>
+<section id="frame" aria-label="棋盘"><div id="grid"><svg id="trace" viewBox="0 0 700 1000" aria-hidden="true"></svg></div><div id="tray" aria-label="果篮" hidden></div><div id="feedback" aria-live="polite"></div><div id="toast" role="status"></div></section>
+<nav id="tools" aria-label="无限道具"><button id="hint" class="tool" aria-label="提示"></button><button id="shuffle" class="tool" aria-label="重排"></button><button id="bomb" class="tool" aria-label="炸弹"></button><button id="add" class="tool" aria-label="加时30秒"></button></nav>
+</div></main>
+<button id="expand" type="button" aria-label="全屏玩"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>全屏玩</button>
+<div id="mask" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading">
+<div id="medals" hidden></div><h2 id="heading"></h2><p id="summary"></p><div id="example" aria-hidden="true" hidden></div><p id="desc"></p><div id="picks" hidden></div><div id="atlas" hidden>
+ <div class="atlasHead"><button id="mapPrev" aria-label="上一区">‹</button><div><b id="chapterTitle"></b><small id="chapterProgress"></small></div><button id="mapNext" aria-label="下一区">›</button></div>
+ <div id="atlasNodes"></div>
+</div>
+<button id="mapButton" hidden>关卡地图</button><button id="mechanicsButton" hidden>机关组合</button><button id="help" hidden>玩法说明</button><button id="trial" hidden></button><button id="collection" hidden></button><div id="bookTabs" hidden><button id="fruitTab"></button><button id="palTab"></button></div><div id="extras" hidden><button id="dress">照片换装</button><button id="shareCard">战绩海报</button><button id="settings">特效与性能</button></div>
+<div id="mechanicsPanel" hidden><p><b>选择本关机关组合</b></p><p id="mechanicsHint"></p><div id="mechanicPresets"></div><div id="mechanicChoices"></div><div class="pairActions"><button id="mechanicsCancel">返回</button><button id="mechanicsApply">应用并重开</button></div><small>只有已经解锁的机关可以选择。应用后会重新生成当前关卡。</small></div>
+<div id="settingsPanel" hidden><p><b>特效与性能</b></p><label><input type="checkbox" id="effectsToggle" checked> 开启动画特效</label><label><input type="checkbox" id="shiftToggle"> 移位关消除后自动移动</label><label><input type="checkbox" id="lowPowerToggle"> 低性能设备模式</label><small>设置只保存在本机，不会上传。</small><button id="settingsBack">返回</button></div>
+<div id="garden" hidden><div id="prize"><b>极光花园</b><small>限定场景 · 彩虹流星</small><strong id="prizeNum"></strong><button id="wear"></button></div><p id="rules"></p></div>
+<div id="friends" hidden></div><div id="studio" hidden>
+ <input id="filepick" type="file" accept="image/*" hidden>
+ <div id="cut" hidden><canvas id="crop" width="432" height="432"></canvas>
+ <span>拖动取景 · 滑动放大</span><input id="zoom" type="range" min="100" max="320" step="1" value="100" aria-label="缩放">
+ <div class="pairActions"><button id="usePhoto">确认替换</button><button id="undoPick">取消</button></div></div>
+ <div id="closet">
+ <p id="note" role="status"></p>
+ <div id="photoGrid"></div>
+ <button id="originals">全部恢复原图</button>
+ </div>
+</div>
+<div id="posterPane" hidden><img id="poster" alt="我的果园战绩海报"><label><input type="checkbox" id="codeToggle"> 带上游戏二维码</label><a id="downloadCard" download="碰个对儿-我的战绩.png">保存海报</a><small>也可以长按图片保存</small></div>
+<i id="mascotSheet" hidden class="visitor"></i><div id="album" hidden></div><p id="offlineInfo" hidden></p><button id="primary"></button><button id="secondary"></button><button id="shrink" type="button">退出全屏</button><button id="third"></button>
+</article></div></section>
+
+
+</body></html>
